@@ -1,43 +1,1486 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#f7f7fb">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Life Planner">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Personal Life Planner V1</title>
+<meta name="apple-mobile-web-app-title" content="پلنر من">
+<meta name="mobile-web-app-capable" content="yes">
+<title>پلنر من</title>
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--text:#17181c;--muted:#747784;--line:#e7e8ee;--accent:#5b5ce2;--green:#22a06b;--red:#e5484d;--yellow:#e5a800;--shadow:0 8px 30px rgba(30,35,55,.07)}
-@media(prefers-color-scheme:dark){:root{--bg:#0e0f13;--card:#17191f;--text:#f5f6f8;--muted:#9da1ac;--line:#292c34;--accent:#8587ff;--green:#35c98b;--red:#ff686d;--yellow:#f2c14e;--shadow:0 8px 30px rgba(0,0,0,.25)}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}input,textarea,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none}textarea{min-height:110px;resize:vertical}
-.app{max-width:720px;margin:auto;padding-bottom:92px}.top{padding:18px 18px 8px;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);z-index:10}
-.toprow{display:flex;align-items:center;justify-content:space-between}.title{font-size:28px;font-weight:800}.subtitle{color:var(--muted);font-size:14px;margin-top:3px}.iconbtn{width:42px;height:42px;border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
-main{padding:10px 16px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:10px 0;box-shadow:var(--shadow)}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.sectiontitle{font-weight:800;font-size:17px}.small{font-size:13px;color:var(--muted)}
-.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.stack{display:flex;flex-direction:column;gap:9px}
-.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.check{width:25px;height:25px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;flex:none}.check.done{background:var(--green);border-color:var(--green);color:#fff}
-.pill{padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 11%,var(--card));color:var(--accent);font-size:12px;font-weight:700}
-.amount{font-weight:800}.muted{color:var(--muted)}.empty{text-align:center;padding:22px 8px;color:var(--muted)}.fab{position:fixed;right:50%;transform:translateX(50%);bottom:74px;width:58px;height:58px;border-radius:19px;background:var(--accent);color:#fff;font-size:30px;box-shadow:0 10px 30px rgba(91,92,226,.35);z-index:20}
-.tabs{position:fixed;bottom:0;left:0;right:0;height:66px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(20px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:19}.tabs-inner{max-width:720px;width:100%;display:grid;grid-template-columns:repeat(5,1fr)}.tab{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center}.tab.active{color:var(--accent);font-weight:800}.tab span:first-child{font-size:21px}
-.mood{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.mood button{padding:10px 2px;border-radius:14px;background:var(--bg);font-size:23px}.mood button.active{outline:2px solid var(--accent)}.mood label{font-size:10px;color:var(--muted);display:block;margin-top:3px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{padding:14px;border-radius:16px;background:var(--bg)}.metric b{font-size:20px;display:block;margin-top:3px}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:50;display:none;align-items:flex-end}.overlay.show{display:flex}.sheet{width:100%;max-width:720px;margin:auto auto 0;background:var(--card);border-radius:28px 28px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}.handle{width:42px;height:5px;border-radius:10px;background:var(--line);margin:0 auto 14px}.actions{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.action{background:var(--bg);border-radius:16px;padding:13px 4px;text-align:center;font-size:12px}.action b{display:block;font-size:23px;margin-bottom:5px}.formgrid{display:grid;gap:10px}.primary{background:var(--accent);color:white;padding:13px 18px;border-radius:14px;font-weight:800}.secondary{background:var(--bg);padding:12px 16px;border-radius:14px}.danger{color:var(--red)}
-.calendar-head{display:flex;justify-content:space-between;align-items:center}.monthTitle{font-weight:800;text-align:center}.monthTitle span{display:block;font-size:10px;color:var(--accent);margin-top:3px}.heroDate{text-align:center;padding:20px}.bigdate{font-size:24px;font-weight:900}.greg{font-size:13px;color:var(--muted);margin-top:5px}.day small{position:absolute;top:25px;font-size:8px;color:var(--muted)}.day.today small{color:rgba(255,255,255,.8)}.legend{display:flex;justify-content:space-around;color:var(--muted);font-size:10px;margin-top:12px}.income{color:var(--green)}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.dow,.day{min-height:40px;display:grid;place-items:center;font-size:12px}.dow{color:var(--muted);font-weight:700}.day{border-radius:12px;position:relative}.day.today{background:var(--accent);color:#fff;font-weight:800}.day.selected{outline:2px solid var(--accent)}.dot{position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
-.searchbar{position:relative}.searchbar input{padding-right:42px}.searchbar span{position:absolute;right:14px;top:11px;font-size:19px}
-.timeline{border-right:2px solid var(--line);padding-right:16px}.eventline{position:relative;margin:0 0 18px}.eventline:before{content:"";position:absolute;right:-22px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--accent)}.eventtype{font-size:11px;color:var(--muted)}.eventtitle{font-weight:800;margin-top:3px}
-hr{border:0;border-top:1px solid var(--line);margin:14px 0}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:82px;background:#222;color:#fff;padding:10px 15px;border-radius:13px;z-index:100;display:none;font-size:13px}
-@media(min-width:700px){.fab{right:calc(50% - 300px)}}
+:root{
+  --bg:#fafaf9; --card:#ffffff; --border:#e7e5e4; --chip:#f5f5f4;
+  --ink:#292524; --ink-soft:#78716c; --ink-faint:#a8a29e;
+  --teal:#115e59; --teal-bg:#f0fdfa;
+  --amber:#d97706; --amber-bg:#fffbeb;
+  --rose:#be123c; --rose-bg:#fff1f2;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.6;}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit;}
+button{cursor:pointer;background:none;border:none;padding:0;}
+input,textarea{outline:none;}
+h1,h2,h3,p{margin:0;}
+.app-shell{max-width:480px;margin:0 auto;min-height:100vh;position:relative;}
+.screen{padding:22px 18px 110px;}
+.hidden{display:none !important;}
+
+/* header / date */
+.today-weekday{color:var(--ink-soft);font-size:14px;margin:0 0 4px;}
+.today-daynum{font-size:56px;font-weight:800;color:var(--teal);line-height:1;}
+.today-month{font-size:19px;color:var(--ink);margin-inline-start:8px;}
+.insight-card{display:flex;align-items:center;justify-content:space-between;background:var(--teal);color:#fff;border-radius:18px;padding:14px 16px;margin:18px 0;}
+.insight-card .t{font-size:13px;opacity:.85;}
+.insight-card .v{font-size:15px;font-weight:600;margin-top:2px;}
+.top-links{display:flex;justify-content:flex-end;gap:14px;margin-bottom:6px;}
+.top-links button{color:var(--ink-soft);font-size:13px;}
+
+h3.section-title{font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:8px;}
+.section-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.section{margin-bottom:22px;}
+.link-btn{color:var(--teal);font-size:13px;font-weight:500;}
+.muted{color:var(--ink-faint);font-size:13px;}
+
+/* cards & lists */
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;}
+.list{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.list-row{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.list-row:last-child{border-bottom:none;}
+.list-row:active{background:var(--chip);}
+.row-title{font-weight:600;font-size:14px;}
+.row-sub{font-size:12px;color:var(--ink-faint);margin-top:2px;}
+.amount{font-weight:700;font-size:14px;white-space:nowrap;}
+.amount.pos{color:var(--teal);}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;}
+.chip.on{color:#fff;border-color:transparent;}
+.chip-wrap{display:flex;flex-wrap:wrap;gap:8px;}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;}
+
+/* buttons */
+.btn-primary{background:var(--teal);color:#fff;border-radius:14px;padding:13px;font-weight:600;text-align:center;width:100%;}
+.btn-primary:disabled{opacity:.4;}
+.btn-danger{border:1px solid #fecdd3;color:var(--rose);border-radius:14px;padding:0 16px;}
+.btn-row{display:flex;gap:8px;}
+.icon-btn{padding:8px;color:var(--ink-faint);}
+
+/* form fields */
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:6px;}
+.field input[type=text],.field input[type=number],.field input[type=tel],.field textarea{
+  width:100%;border:1px solid var(--border);background:#fff;border-radius:12px;padding:11px 13px;
+}
+.field textarea{resize:none;}
+.field .amount-input{font-size:19px;font-weight:700;}
+.pill{border:1px solid var(--border);background:#fff;color:var(--ink-soft);border-radius:999px;padding:7px 13px;font-size:13px;}
+.pill.active{background:var(--teal);color:#fff;border-color:var(--teal);}
+.pill.dashed{border-style:dashed;color:var(--ink-faint);}
+.custom-add-row{display:flex;gap:8px;margin-top:8px;}
+.custom-add-row input{flex:1;border:1px solid var(--border);border-radius:12px;padding:8px 12px;}
+.custom-add-row button{background:var(--teal);color:#fff;border-radius:12px;padding:8px 14px;font-size:13px;}
+
+/* date picker button */
+.date-btn{width:100%;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);background:#fff;border-radius:12px;padding:11px 13px;}
+.cal-box{margin-top:8px;border:1px solid var(--border);border-radius:12px;padding:10px;background:#fff;}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-weight:600;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;}
+.cal-hd{font-size:11px;color:var(--ink-faint);padding:4px 0;}
+.cal-day{padding:3px 0;}
+.cal-day button{width:32px;height:32px;border-radius:50%;font-size:13px;display:flex;align-items:center;justify-content:center;margin:0 auto;}
+.cal-day button.today{border:1px solid var(--teal);color:var(--teal);}
+.cal-day button.selected{background:var(--teal);color:#fff;}
+.cal-mark{display:block;width:4px;height:4px;border-radius:50%;margin:2px auto 0;background:transparent;}
+.cal-mark.on{background:var(--amber);}
+
+/* segmented toggle */
+.seg-toggle{display:flex;background:var(--chip);border-radius:12px;padding:3px;margin-bottom:14px;}
+.seg-toggle button{flex:1;padding:9px 0;border-radius:9px;font-size:13px;font-weight:600;color:var(--ink-soft);}
+.seg-toggle button.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08);}
+
+/* timeline */
+.timeline{padding-inline-start:2px;}
+.tl-date{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin:16px 0 6px;}
+.tl-date:first-child{margin-top:0;}
+.tl-row{display:flex;gap:12px;padding:8px 4px;}
+.tl-row:active{background:var(--chip);border-radius:12px;}
+.tl-rail{position:relative;width:9px;flex:none;display:flex;justify-content:center;}
+.tl-rail .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);margin-top:6px;}
+.tl-rail .line{position:absolute;top:17px;bottom:-16px;width:1px;background:var(--border);}
+.tl-row:last-child .tl-rail .line{display:none;}
+
+/* sheets */
+.overlay{position:fixed;inset:0;background:rgba(28,25,23,.4);z-index:50;}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:480px;margin:0 auto;background:var(--bg);
+  border-radius:22px 22px 0 0;max-height:86vh;overflow-y:auto;animation:pop .18s ease-out;}
+@keyframes pop{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media (prefers-reduced-motion: reduce){.sheet{animation:none;}}
+.sheet-head{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px 10px;border-bottom:1px solid var(--border);}
+.sheet-head h2{font-size:15px;font-weight:600;}
+.sheet-body{padding:16px 16px 34px;}
+
+/* bottom nav */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#fff;
+  border-top:1px solid var(--border);z-index:40;padding-bottom:env(safe-area-inset-bottom);}
+.nav-grid{display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;padding:0 4px;}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;color:var(--ink-faint);}
+.nav-btn.active{color:var(--teal);}
+.nav-btn span{font-size:11px;}
+.fab-wrap{display:flex;justify-content:center;}
+.fab{width:54px;height:54px;margin-top:-22px;border-radius:50%;background:var(--amber);color:#fff;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(217,119,6,.35);}
+
+/* heatmap */
+.heatmap{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;}
+.heatmap .cell{aspect-ratio:1;border-radius:3px;background:var(--chip);}
+
+/* pin */
+.lock-screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;}
+.pin-dots{display:flex;gap:12px;margin:18px 0;}
+.pin-dots span{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--teal);}
+.pin-dots span.filled{background:var(--teal);}
+.pin-input{position:absolute;opacity:0;pointer-events:none;}
+.keypad{display:grid;grid-template-columns:repeat(3,64px);gap:14px;margin-top:14px;}
+.keypad button{width:64px;height:64px;border-radius:50%;background:var(--chip);font-size:20px;font-weight:600;}
+.keypad button:active{background:var(--border);}
+
+svg.icon{display:block;flex:none;}
 </style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="window.__gisLoaded=true; if(window.__appReady && window.initDriveAuth) window.initDriveAuth();"></script>
 </head>
 <body>
-<div id="app" class="app"></div>
-<div id="modal" class="overlay"><div class="sheet"><div class="handle"></div><div id="modalBody"></div></div></div>
-<div id="toast" class="toast"></div>
-<script src="app.js"></script>
+<div id="app"></div>
+<input type="file" id="import-file-input" accept="application/json" class="hidden">
+
+<script>
+'use strict';
+
+/* ============================== Telegram Mini App integration (no-op outside Telegram) ============================== */
+var TG = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+function applyTelegramTheme(){
+  if(!TG) return;
+  var tp = TG.themeParams || {};
+  var map = {'--bg':tp.bg_color,'--card':tp.secondary_bg_color,'--ink':tp.text_color,'--ink-soft':tp.hint_color,'--teal':tp.button_color,'--teal-bg':tp.secondary_bg_color};
+  Object.keys(map).forEach(function(k){ if(map[k]) document.documentElement.style.setProperty(k, map[k]); });
+}
+function initTelegram(){
+  if(!TG) return;
+  try{
+    TG.ready();
+    TG.expand();
+    if(TG.setHeaderColor) TG.setHeaderColor('secondary_bg_color');
+    applyTelegramTheme();
+    if(TG.onEvent) TG.onEvent('themeChanged', applyTelegramTheme);
+  }catch(e){ console.error('telegram init error', e); }
+}
+
+/* ============================== Google Drive sync ============================== */
+var GOOGLE_CLIENT_ID = '51981021065-cuuc9mk135pvflsvf5qsk2v3kt1mrdtg.apps.googleusercontent.com';
+var DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+var DRIVE_FILENAME = 'planner-data.json';
+var drive = { tokenClient:null, accessToken:null, fileId:null, signedIn:false, status:'idle', lastSyncAt:null, lastError:null };
+
+function gisAvailable(){ return !!(window.google && google.accounts && google.accounts.oauth2); }
+
+function initDriveAuth(){
+  if(!gisAvailable() || drive.tokenClient) return;
+  drive.tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: GOOGLE_CLIENT_ID,
+    scope: DRIVE_SCOPE,
+    callback: function(resp){
+      if(resp && resp.access_token){
+        drive.accessToken = resp.access_token;
+        drive.signedIn = true;
+        try{ localStorage.setItem('driveWasSignedIn','1'); }catch(e){}
+        onDriveConnected();
+      } else {
+        drive.status='error'; drive.lastError='sign-in failed'; render();
+      }
+    },
+    error_callback: function(err){
+      drive.status='error'; drive.lastError=(err && err.type)||'cancelled'; render();
+    }
+  });
+  var wasSignedIn=false; try{ wasSignedIn=localStorage.getItem('driveWasSignedIn')==='1'; }catch(e){}
+  if(wasSignedIn){ waitForLocalLoadThenResume(); }
+}
+function waitForLocalLoadThenResume(){
+  if(S.loaded){ drive.tokenClient.requestAccessToken({prompt:''}); }
+  else { setTimeout(waitForLocalLoadThenResume, 100); }
+}
+window.initDriveAuth = initDriveAuth;
+
+function connectDrive(){
+  if(!drive.tokenClient){ alert('سرویس ورود گوگل هنوز آماده نشده. چند لحظه صبر کن و دوباره امتحان کن.'); return; }
+  drive.tokenClient.requestAccessToken({prompt:'consent'});
+}
+function disconnectDrive(){
+  try{ if(drive.accessToken && gisAvailable()) google.accounts.oauth2.revoke(drive.accessToken, function(){}); }catch(e){}
+  drive.accessToken=null; drive.signedIn=false; drive.fileId=null; drive.status='idle';
+  try{ localStorage.removeItem('driveWasSignedIn'); }catch(e){}
+  render();
+}
+function driveFetch(url, opts){
+  opts = opts || {};
+  opts.headers = Object.assign({}, opts.headers, {Authorization:'Bearer '+drive.accessToken});
+  return fetch(url, opts).then(function(res){
+    if(res.status===401){ drive.signedIn=false; drive.accessToken=null; throw {code:'AUTH_EXPIRED'}; }
+    if(!res.ok) throw {code:'HTTP_'+res.status};
+    return res;
+  });
+}
+function findOrCreateDriveFile(){
+  var q=encodeURIComponent("name='"+DRIVE_FILENAME+"' and trashed=false");
+  return driveFetch('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id,name)')
+    .then(function(res){return res.json();})
+    .then(function(data){
+      if(data.files && data.files.length){ drive.fileId=data.files[0].id; return {id:drive.fileId, created:false}; }
+      var metadata={name:DRIVE_FILENAME, mimeType:'application/json'};
+      var boundary='plannerbnd'+Date.now();
+      var body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(metadata)+'\r\n'
+        + '--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+JSON.stringify(buildPayload())+'\r\n--'+boundary+'--';
+      return driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{
+        method:'POST', headers:{'Content-Type':'multipart/related; boundary='+boundary}, body:body
+      }).then(function(r){return r.json();}).then(function(f){ drive.fileId=f.id; return {id:f.id, created:true}; });
+    });
+}
+function pullFromDrive(){
+  return driveFetch('https://www.googleapis.com/drive/v3/files/'+drive.fileId+'?alt=media')
+    .then(function(res){return res.text();})
+    .then(function(text){ return text ? JSON.parse(text) : null; });
+}
+function pushToDriveNow(){
+  if(!drive.signedIn || !drive.fileId) return Promise.resolve();
+  drive.status='syncing'; render();
+  return driveFetch('https://www.googleapis.com/upload/drive/v3/files/'+drive.fileId+'?uploadType=media',{
+    method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify(buildPayload())
+  }).then(function(){ drive.status='synced'; drive.lastSyncAt=new Date().toISOString(); drive.lastError=null; render(); })
+   .catch(function(e){ drive.status='error'; drive.lastError=(e&&e.code)||'sync failed'; render(); });
+}
+var driveSyncTimer=null;
+function scheduleDriveSync(){
+  if(!drive.signedIn) return;
+  clearTimeout(driveSyncTimer);
+  driveSyncTimer=setTimeout(pushToDriveNow, 2000);
+}
+function onDriveConnected(){
+  drive.status='syncing'; render();
+  var isNewFile=false;
+  findOrCreateDriveFile().then(function(res){ isNewFile=!!(res && res.created); return pullFromDrive(); }).then(function(remoteData){
+    var localTime = S.updatedAt||0;
+    var remoteTime = (remoteData && remoteData.updatedAt) || 0;
+    if(remoteData && remoteTime>localTime){
+      // Drive has a newer copy (e.g. edited from another device) — adopt it
+      applyLoadedData(remoteData); idbSet(DATA_KEY, buildPayload());
+    } else if(!isNewFile) {
+      // our local copy is newer (or equal) — push it up so Drive reflects the latest
+      return pushToDriveNow();
+    }
+    drive.status='synced'; drive.lastSyncAt=new Date().toISOString(); drive.lastError=null;
+    S.loaded=true; render();
+  }).catch(function(e){ drive.status='error'; drive.lastError=(e&&e.code)||'connect failed'; render(); });
+}
+
+
+/* ============================== Jalali calendar (verified) ============================== */
+function jdiv(a,b){return Math.trunc(a/b);}
+function jmod(a,b){return a-Math.trunc(a/b)*b;}
+var BREAKS=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+function jalCal(jy){
+  var bl=BREAKS.length, gy=jy+621, leapJ=-14, jp=BREAKS[0], jump=0, jm=0, i=1;
+  if(jy<jp||jy>=BREAKS[bl-1]) throw new Error('Invalid Jalaali year '+jy);
+  for(;i<bl;i+=1){
+    jm=BREAKS[i]; jump=jm-jp;
+    if(jy<jm) break;
+    leapJ=leapJ+jdiv(jump,33)*8+jdiv(jmod(jump,33),4);
+    jp=jm;
+  }
+  var n=jy-jp;
+  leapJ=leapJ+jdiv(n,33)*8+jdiv(jmod(n,33)+3,4);
+  if(jmod(jump,33)===4 && jump-n===4) leapJ+=1;
+  var leapG=jdiv(gy,4)-jdiv((jdiv(gy,100)+1)*3,4)-150;
+  var march=20+leapJ-leapG;
+  if(jump-n<6) n=n-jump+jdiv(jump,33)*33;
+  var leap=jmod(jmod(n+1,33)-1,4);
+  if(leap===-1) leap=4;
+  return {leap:leap,gy:gy,march:march};
+}
+function g2d(gy,gm,gd){
+  var d=jdiv((gy+jdiv(gm-8,6)+100100)*1461,4)+jdiv(153*jmod(gm+9,12)+2,5)+gd-34840408;
+  d=d-jdiv(jdiv(gy+100100+jdiv(gm-8,6),100)*3,4)+752;
+  return d;
+}
+function d2g(jdn){
+  var j=4*jdn+139361631;
+  j=j+jdiv(jdiv(4*jdn+183187720,146097)*3,4)*4-3908;
+  var i=jdiv(jmod(j,1461),4)*5+308;
+  var gd=jdiv(jmod(i,153),5)+1;
+  var gm=jmod(jdiv(i,153),12)+1;
+  var gy=jdiv(j,1461)-100100+jdiv(8-gm,6);
+  return {gy:gy,gm:gm,gd:gd};
+}
+function j2d(jy,jm,jd){
+  var r=jalCal(jy);
+  return g2d(r.gy,3,r.march)+(jm-1)*31-jdiv(jm,7)*(jm-7)+jd-1;
+}
+function d2j(jdn){
+  var gy=d2g(jdn).gy, jy=gy-621, r=jalCal(jy), jdn1f=g2d(gy,3,r.march), k=jdn-jdn1f;
+  if(k>=0){
+    if(k<=185) return {jy:jy,jm:1+jdiv(k,31),jd:jmod(k,31)+1};
+    k-=186;
+  } else {
+    jy-=1; k+=179;
+    if(r.leap===1) k+=1;
+  }
+  return {jy:jy,jm:7+jdiv(k,30),jd:jmod(k,30)+1};
+}
+function g2j(gy,gm,gd){return d2j(g2d(gy,gm,gd));}
+function j2g(jy,jm,jd){return d2g(j2d(jy,jm,jd));}
+function isoToJalali(iso){var p=iso.split('-').map(Number);return g2j(p[0],p[1],p[2]);}
+function jalaliToIso(jy,jm,jd){var r=j2g(jy,jm,jd);var pad=function(n){return String(n).padStart(2,'0');};return r.gy+'-'+pad(r.gm)+'-'+pad(r.gd);}
+function todayIso(){var d=new Date();var pad=function(n){return String(n).padStart(2,'0');};return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function shiftIsoDays(iso,delta){var p=iso.split('-').map(Number);var d=new Date(Date.UTC(p[0],p[1]-1,p[2]));d.setUTCDate(d.getUTCDate()+delta);var pad=function(n){return String(n).padStart(2,'0');};return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}
+function jalaliMonthLength(jy,jm){if(jm<=6)return 31;if(jm<=11)return 30;return jalCal(jy).leap===0?30:29;}
+var JALALI_MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+var WEEKDAYS_FULL=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
+function weekdayOfIso(iso){var p=iso.split('-').map(Number);var d=new Date(Date.UTC(p[0],p[1]-1,p[2]));return WEEKDAYS_FULL[d.getUTCDay()];}
+var WEEK_HEADER=['ش','ی','د','س','چ','پ','ج'];
+function getMonthGrid(jy,jm){
+  var len=jalaliMonthLength(jy,jm);
+  var firstIso=jalaliToIso(jy,jm,1);
+  var p=firstIso.split('-').map(Number);
+  var jsDay=new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay();
+  var lead=(jsDay+1)%7;
+  var cells=[];
+  for(var i=0;i<lead;i++) cells.push(null);
+  for(var d=1;d<=len;d++) cells.push(d);
+  while(cells.length%7!==0) cells.push(null);
+  var weeks=[];
+  for(var k=0;k<cells.length;k+=7) weeks.push(cells.slice(k,k+7));
+  return weeks;
+}
+var FA_DIGITS=['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+function toFa(v){return String(v).replace(/[0-9]/g,function(d){return FA_DIGITS[Number(d)];});}
+function fmtAmount(n){return toFa(Math.round(n).toLocaleString('en-US'));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* ============================== Icons ============================== */
+var ICON_PATHS={
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  check:'<path d="M5 13l4 4L19 7"/>',
+  chevronRight:'<path d="M9 6l6 6-6 6"/>',
+  chevronLeft:'<path d="M15 6l-6 6 6 6"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-5.5-5.5"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  lock:'<rect x="5" y="10" width="14" height="9" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  today:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>',
+  habits:'<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.3 2.3L16 9.5"/>',
+  finance:'<path d="M5 19V13M12 19V7M19 19V10"/>',
+  calendar:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  journal:'<path d="M5 6h14M5 12h14M5 18h9"/>'
+};
+function icon(name,size,cls){
+  size=size||20;
+  return '<svg class="icon '+(cls||'')+'" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(ICON_PATHS[name]||'')+'</svg>';
+}
+
+/* ============================== Constants ============================== */
+var HABIT_COLORS={teal:'#115e59',amber:'#d97706',rose:'#be123c',sky:'#0369a1',violet:'#7c3aed',orange:'#ea580c'};
+var HABIT_COLOR_KEYS=Object.keys(HABIT_COLORS);
+var DEFAULT_HABITS=[
+  {id:'hb-1',name:'ورزش',color:'teal'},
+  {id:'hb-2',name:'مطالعه',color:'amber'},
+  {id:'hb-3',name:'آب کافی',color:'sky'}
+];
+var DEFAULT_CATEGORIES=['نان','خوراک و رستوران','پوشاک','حمل‌ونقل','قبوض','سلامت','تفریح','کارمزد بانکی','متفرقه'];
+var DEFAULT_BANKS=['ملی','ملت','سامان','پاسارگاد','صادرات'];
+var EVENT_TYPES=['ملاقات کاری','مهمانی','خانوادگی','سفر','پزشکی','سایر'];
+var TX_TYPES=[{id:'purchase',label:'خرید'},{id:'transfer',label:'انتقال'},{id:'income',label:'درآمد'}];
+var CHART_COLORS=['#0f766e','#d97706','#be123c','#0369a1','#7c3aed','#65a30d','#ea580c','#57534e','#0891b2','#a21caf'];
+
+/* ============================== State & storage ============================== */
+var S = {
+  loaded:false,
+  tab:'today',
+  habits:[], habitLogs:{}, events:[], journal:[], expenses:[], categories:[], banks:[],
+  settings:{pin:null},
+  ui:{
+    locked:false, unlockDigits:'', unlockError:false,
+    sheet:null, sheetData:null, sheetDefaultDate:null, returnDayDetail:null,
+    dayDetailIso:null, journalBrowseOpen:false,
+    calJy:0, calJm:0, calQuery:'', calView:'grid',
+    journalRevealed:false, journalQuery:'',
+    financePeriod:'month',
+    pickerOpenFor:null, pickerJy:0, pickerJm:0,
+    pinFlowStep:null, pinFirstEntry:'',
+    err:''
+  }
+};
+var idCounter=0;
+function makeId(prefix){idCounter+=1;return prefix+'-'+Date.now().toString(36)+'-'+idCounter;}
+
+/* ---------- Storage: IndexedDB (high capacity, for decades of data), auto-migrates old localStorage data ---------- */
+var DB_NAME='plannerDB', DB_VERSION=1, STORE_NAME='kv', DATA_KEY='plannerData';
+var _dbPromise=null;
+function openDB(){
+  if(_dbPromise) return _dbPromise;
+  _dbPromise=new Promise(function(resolve,reject){
+    if(!window.indexedDB){ reject(new Error('IndexedDB not supported')); return; }
+    var req=indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded=function(e){
+      var db=e.target.result;
+      if(!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+    };
+    req.onsuccess=function(e){ resolve(e.target.result); };
+    req.onerror=function(e){ reject(e.target.error); };
+  });
+  return _dbPromise;
+}
+function idbGet(key){
+  return openDB().then(function(db){
+    return new Promise(function(resolve,reject){
+      var tx=db.transaction(STORE_NAME,'readonly');
+      var req=tx.objectStore(STORE_NAME).get(key);
+      req.onsuccess=function(){ resolve(req.result); };
+      req.onerror=function(){ reject(req.error); };
+    });
+  });
+}
+function idbSet(key,value){
+  return openDB().then(function(db){
+    return new Promise(function(resolve,reject){
+      var tx=db.transaction(STORE_NAME,'readwrite');
+      tx.objectStore(STORE_NAME).put(value,key);
+      tx.oncomplete=function(){ resolve(); };
+      tx.onerror=function(){ reject(tx.error); };
+    });
+  });
+}
+
+function buildPayload(){
+  return {habits:S.habits,habitLogs:S.habitLogs,events:S.events,journal:S.journal,expenses:S.expenses,categories:S.categories,banks:S.banks,settings:S.settings,updatedAt:S.updatedAt||0};
+}
+function applyLoadedData(d){
+  if(d){
+    S.habits=d.habits||DEFAULT_HABITS.slice();
+    S.habitLogs=d.habitLogs||{};
+    S.events=d.events||[];
+    S.journal=d.journal||[];
+    S.expenses=d.expenses||[];
+    S.categories=d.categories||DEFAULT_CATEGORIES.slice();
+    S.banks=d.banks||DEFAULT_BANKS.slice();
+    S.settings=d.settings||{pin:null};
+    S.updatedAt=d.updatedAt||0;
+  } else {
+    S.habits=DEFAULT_HABITS.slice();
+    S.categories=DEFAULT_CATEGORIES.slice();
+    S.banks=DEFAULT_BANKS.slice();
+    S.updatedAt=0;
+  }
+  S.ui.locked=!!(S.settings && S.settings.pin);
+}
+function loadAll(){
+  return idbGet(DATA_KEY).then(function(d){
+    if(d===undefined){
+      var legacy=null;
+      try{ var raw=localStorage.getItem('plannerData'); if(raw) legacy=JSON.parse(raw); }catch(e){}
+      d=legacy;
+    }
+    applyLoadedData(d);
+    return idbSet(DATA_KEY, buildPayload()).catch(function(){});
+  }).catch(function(err){
+    console.error('IndexedDB load failed, falling back to localStorage', err);
+    var legacy=null;
+    try{ var raw=localStorage.getItem('plannerData'); if(raw) legacy=JSON.parse(raw); }catch(e){}
+    applyLoadedData(legacy);
+  });
+}
+function persist(){
+  S.updatedAt = Date.now();
+  var payload=buildPayload();
+  idbSet(DATA_KEY, payload).then(function(){
+    if(S.ui.saveError){ S.ui.saveError=false; render(); }
+    if(typeof scheduleDriveSync==='function') scheduleDriveSync();
+  }).catch(function(e){
+    console.error('IndexedDB save failed', e);
+    try{ localStorage.setItem('plannerData', JSON.stringify(payload)); }catch(e2){}
+    S.ui.saveError=true;
+    render();
+  });
+}
+
+/* ============================== Business logic ============================== */
+function findHabit(id){return S.habits.find(function(h){return h.id===id;});}
+function findEvent(id){return S.events.find(function(e){return e.id===id;});}
+function findJournal(id){return S.journal.find(function(j){return j.id===id;});}
+function findExpense(id){return S.expenses.find(function(x){return x.id===id;});}
+
+function toggleHabit(habitId,iso){
+  var day=Object.assign({}, S.habitLogs[iso]||{});
+  if(day[habitId]) delete day[habitId]; else day[habitId]=true;
+  S.habitLogs=Object.assign({},S.habitLogs); S.habitLogs[iso]=day;
+  persist(); render();
+}
+function calcStreak(habitId, todayIsoVal){
+  var streak=0, cursor=todayIsoVal;
+  while(S.habitLogs[cursor] && S.habitLogs[cursor][habitId]){streak+=1;cursor=shiftIsoDays(cursor,-1);}
+  return streak;
+}
+function monthPct(habitId, todayIsoVal){
+  var jt=isoToJalali(todayIsoVal), len=jalaliMonthLength(jt.jy,jt.jm), done=0, elapsed=0;
+  for(var d=1;d<=len;d++){
+    var iso=jalaliToIso(jt.jy,jt.jm,d);
+    if(iso>todayIsoVal) break;
+    elapsed+=1;
+    if(S.habitLogs[iso] && S.habitLogs[iso][habitId]) done+=1;
+  }
+  return elapsed? Math.round(done/elapsed*100):0;
+}
+function getPeriodRange(period, todayIsoVal){
+  var jt=isoToJalali(todayIsoVal);
+  if(period==='week') return {from:shiftIsoDays(todayIsoVal,-6), to:todayIsoVal};
+  if(period==='month') return {from:jalaliToIso(jt.jy,jt.jm,1), to:todayIsoVal};
+  return {from:jalaliToIso(jt.jy,1,1), to:todayIsoVal};
+}
+function activeDaysSet(){
+  var set=new Set();
+  S.events.forEach(function(e){set.add(e.date);});
+  S.journal.forEach(function(j){set.add(j.date);});
+  S.expenses.forEach(function(x){set.add(x.date);});
+  Object.keys(S.habitLogs).forEach(function(d){ if(Object.values(S.habitLogs[d]).some(Boolean)) set.add(d); });
+  return set;
+}
+
+/* ============================== Render root ============================== */
+function render(){
+  var root=document.getElementById('app');
+  if(!S.loaded){ root.innerHTML='<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:14px;">در حال بارگذاری...</div>'; return; }
+  if(S.ui.locked){ root.innerHTML=lockScreenHTML(); attachAfterRender(); return; }
+  root.innerHTML='<div class="app-shell">'+screenHTML()+bottomNavHTML()+sheetHTML()+'</div>';
+  attachAfterRender();
+}
+function screenHTML(){
+  switch(S.tab){
+    case 'today': return todayScreen();
+    case 'habits': return habitsScreen();
+    case 'finance': return financeScreen();
+    case 'calendar': return calendarScreen();
+    default: return todayScreen();
+  }
+}
+
+/* ---------- lock screen ---------- */
+function lockScreenHTML(){
+  var n=S.ui.unlockDigits.length;
+  var dots='';
+  for(var i=0;i<4;i++) dots+='<span class="'+(i<n?'filled':'')+'"></span>';
+  var keypad='';
+  ['1','2','3','4','5','6','7','8','9','','0','del'].forEach(function(k){
+    if(k===''){keypad+='<button></button>';return;}
+    if(k==='del'){keypad+='<button data-action="pin-del">⌫</button>';return;}
+    keypad+='<button data-action="pin-key" data-id="'+k+'">'+toFa(k)+'</button>';
+  });
+  return '<div class="lock-screen">'
+    + icon('lock',30)
+    + '<h2 style="margin-top:10px;font-size:16px;">پلنر قفل است</h2>'
+    + '<p class="muted" style="margin-top:4px;">'+(S.ui.unlockError?'رمز اشتباه است، دوباره امتحان کن':'رمز چهار رقمی را وارد کن')+'</p>'
+    + '<div class="pin-dots">'+dots+'</div>'
+    + '<div class="keypad">'+keypad+'</div>'
+    + '</div>';
+}
+
+/* ---------- today ---------- */
+function todayScreen(){
+  var t=todayIso(), jt=isoToJalali(t);
+  return '<div class="screen">'
+    + '<div class="top-links"><button data-action="open-settings">تنظیمات</button></div>'
+    + '<div class="today-weekday">'+weekdayOfIso(t)+'</div>'
+    + '<div style="display:flex;align-items:baseline;"><span class="today-daynum">'+toFa(jt.jd)+'</span><span class="today-month">'+JALALI_MONTHS[jt.jm-1]+' '+toFa(jt.jy)+'</span></div>'
+    + '<button class="insight-card" data-action="open-dashboard" style="width:100%;border:none;">'
+      + '<span><span class="t">خلاصه و تحلیل کلی</span><br><span class="v">نمودارها و جمع‌بندی این ماه</span></span>'
+      + icon('chevronLeft',18)
+    + '</button>'
+    + daySummaryHTML(t)
+    + '</div>';
+}
+
+function daySummaryHTML(iso){
+  var dayEvents=S.events.filter(function(e){return e.date===iso;});
+  var dayJournal=S.journal.filter(function(j){return j.date===iso;});
+  var dayExpenses=S.expenses.filter(function(x){return x.date===iso;});
+  var dayTotal=dayExpenses.filter(function(x){return x.type!=='income';}).reduce(function(s,x){return s+x.amount;},0);
+  var doneMap=S.habitLogs[iso]||{};
+  var doneCount=Object.values(doneMap).filter(Boolean).length;
+
+  var habitsHtml;
+  if(S.habits.length===0){
+    habitsHtml='<p class="muted">هنوز عادتی تعریف نشده.</p>';
+  } else {
+    habitsHtml='<div class="chip-wrap">'+S.habits.map(function(h){
+      var on=!!doneMap[h.id];
+      var style=on?('background:'+HABIT_COLORS[h.color]+';border-color:'+HABIT_COLORS[h.color]+';'):'';
+      return '<button class="chip '+(on?'on':'')+'" style="'+style+'" data-action="toggle-habit" data-id="'+h.id+'" data-date="'+iso+'">'+esc(h.name)+'</button>';
+    }).join('')+'</div>';
+  }
+
+  var eventsHtml;
+  if(dayEvents.length===0){ eventsHtml='<p class="muted">رویدادی ثبت نشده.</p>'; }
+  else {
+    eventsHtml='<div class="list">'+dayEvents.map(function(ev){
+      var sub=[];
+      if(ev.people && ev.people.length) sub.push('افراد: '+esc(ev.people.join('، ')));
+      if(ev.location) sub.push(esc(ev.location));
+      return '<div class="list-row" data-action="edit-event" data-id="'+ev.id+'">'
+        + '<div><div class="row-title">'+(ev.important?'★ ':'')+esc(ev.title)+'</div>'
+        + (sub.length?'<div class="row-sub">'+sub.join(' · ')+'</div>':'')+'</div>'
+        + '<span class="muted">'+esc(ev.type)+'</span></div>';
+    }).join('')+'</div>';
+  }
+
+  var journalHtml;
+  if(dayJournal.length===0){ journalHtml='<p class="muted">یادداشتی ثبت نشده.</p>'; }
+  else {
+    journalHtml='<div class="list">'+dayJournal.map(function(j){
+      return '<div class="list-row" data-action="edit-journal" data-id="'+j.id+'"><div class="row-title">'+icon('lock',13)+' یادداشت خصوصی</div></div>';
+    }).join('')+'</div>';
+  }
+
+  var expHtml;
+  if(dayExpenses.length===0){ expHtml='<p class="muted">تراکنشی ثبت نشده.</p>'; }
+  else {
+    expHtml='<div class="list">'+dayExpenses.map(function(x){
+      return '<div class="list-row" data-action="edit-expense" data-id="'+x.id+'">'
+        + '<div><div class="row-title">'+esc(x.category)+'</div><div class="row-sub">'+esc(x.bank)+(x.place?'، '+esc(x.place):'')+'</div></div>'
+        + '<span class="amount '+(x.type==='income'?'pos':'')+'">'+(x.type==='income'?'+':'−')+fmtAmount(x.amount)+'</span></div>';
+    }).join('')+'</div>'
+    + '<p class="muted" style="margin-top:6px;">جمع خرج: '+fmtAmount(dayTotal)+' تومان</p>';
+  }
+
+  return ''
+  + '<div class="section"><div class="section-row"><h3 class="section-title">عادت‌ها</h3>'+(S.habits.length?'<span class="muted">'+toFa(doneCount)+'/'+toFa(S.habits.length)+'</span>':'')+'</div>'+habitsHtml+'</div>'
+  + '<div class="section"><div class="section-row"><h3 class="section-title">رویدادها و ملاقات‌ها</h3><button class="link-btn" data-action="add-event" data-id="'+iso+'">+ افزودن</button></div>'+eventsHtml+'</div>'
+  + '<div class="section"><div class="section-row"><h3 class="section-title">افکار و خاطرات</h3><span style="display:flex;gap:12px;"><button class="link-btn" data-action="open-journal-browse">مشاهده همه</button><button class="link-btn" data-action="add-journal" data-id="'+iso+'">+ افزودن</button></span></div>'+journalHtml+'</div>'
+  + '<div class="section"><div class="section-row"><h3 class="section-title">تراکنش‌های مالی</h3><button class="link-btn" data-action="add-expense" data-id="'+iso+'">+ افزودن</button></div>'+expHtml+'</div>';
+}
+
+/* ---------- habits ---------- */
+function habitsScreen(){
+  var t=todayIso();
+  var rows = S.habits.length===0
+    ? '<p class="muted" style="text-align:center;padding:30px 0;">هنوز عادتی اضافه نکردی. اولین عادتت رو ثبت کن.</p>'
+    : S.habits.map(function(h){ return habitRowHTML(h,t); }).join('');
+  return '<div class="screen">'
+    + '<div class="section-row" style="margin-bottom:16px;"><h1 style="font-size:19px;font-weight:700;">عادت‌های روزانه</h1>'
+    + '<button class="link-btn" data-action="add-habit">'+icon('plus',14)+' عادت جدید</button></div>'
+    + '<div style="display:flex;flex-direction:column;gap:10px;">'+rows+'</div>'
+    + '</div>';
+}
+function habitRowHTML(h,t){
+  var streak=calcStreak(h.id,t);
+  var pct=monthPct(h.id,t);
+  var color=HABIT_COLORS[h.color]||HABIT_COLORS.teal;
+  var days='';
+  for(var i=-6;i<=0;i++){
+    var iso=shiftIsoDays(t,i);
+    var done=!!(S.habitLogs[iso] && S.habitLogs[iso][h.id]);
+    var isToday=iso===t;
+    days+='<button data-action="'+(isToday?'toggle-habit':'noop')+'" data-id="'+h.id+'" data-date="'+iso+'" style="width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;'
+      +(done?('background:'+color+';color:#fff;'):'background:var(--chip);')
+      +(isToday?'box-shadow:0 0 0 2px var(--border);':'')+'">'+(done?icon('check',12):'')+'</button>';
+  }
+  return '<div class="card">'
+    + '<div class="section-row">'
+      + '<button data-action="edit-habit" data-id="'+h.id+'" style="display:flex;align-items:center;gap:8px;">'
+        + '<span style="width:30px;height:30px;border-radius:50%;background:'+color+';color:#fff;display:flex;align-items:center;justify-content:center;">'+icon('habits',15)+'</span>'
+        + '<span class="row-title">'+esc(h.name)+'</span></button>'
+      + '<span style="display:flex;align-items:center;gap:4px;color:var(--amber);font-weight:700;font-size:13px;">'+toFa(streak)+'🔥</span>'
+    + '</div>'
+    + '<div class="section-row" style="margin-top:8px;"><div style="display:flex;gap:6px;">'+days+'</div><span class="muted">این ماه '+toFa(pct)+'٪</span></div>'
+    + '</div>';
+}
+
+/* ---------- finance ---------- */
+function financeScreen(){
+  var t=todayIso();
+  var range=getPeriodRange(S.ui.financePeriod,t);
+  var inRange=S.expenses.filter(function(x){return x.date>=range.from && x.date<=range.to;});
+  var spending=inRange.filter(function(x){return x.type!=='income';});
+  var totalSpent=spending.reduce(function(s,x){return s+x.amount;},0);
+  var feeTotal=inRange.filter(function(x){return x.type==='fee';}).reduce(function(s,x){return s+x.amount;},0);
+
+  var byCat={}; spending.forEach(function(x){byCat[x.category]=(byCat[x.category]||0)+x.amount;});
+  var catArr=Object.keys(byCat).map(function(k){return {name:k,value:byCat[k]};}).sort(function(a,b){return b.value-a.value;});
+
+  var byBank={}; spending.forEach(function(x){byBank[x.bank]=(byBank[x.bank]||0)+x.amount;});
+  var bankArr=Object.keys(byBank).map(function(k){return {name:k,value:byBank[k]};}).sort(function(a,b){return b.value-a.value;});
+
+  var recent=inRange.slice().sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,15);
+
+  var periodBtns=[['week','هفته'],['month','ماه'],['year','سال']].map(function(p){
+    return '<button class="pill '+(S.ui.financePeriod===p[0]?'active':'')+'" style="flex:1;text-align:center;" data-action="set-period" data-id="'+p[0]+'">'+p[1]+'</button>';
+  }).join('');
+
+  var catSection = catArr.length? donutSectionHTML(catArr,totalSpent) : '<p class="muted">در این بازه هنوز تراکنشی ثبت نشده.</p>';
+
+  var bankSection = bankArr.length? ('<div class="card" style="margin-top:14px;"><h3 class="section-title">هزینه به تفکیک بانک/کارت</h3>'
+    + bankArr.map(function(b){return '<div class="section-row"><span>'+esc(b.name)+'</span><span class="row-title">'+fmtAmount(b.value)+'</span></div>';}).join('')
+    + '</div>') : '';
+
+  var recentSection = recent.length? ('<div class="list">'+recent.map(function(x){
+      var jd=isoToJalali(x.date);
+      return '<div class="list-row" data-action="edit-expense" data-id="'+x.id+'">'
+        + '<div><div class="row-title">'+esc(x.category)+'</div><div class="row-sub">'+toFa(jd.jd)+' '+JALALI_MONTHS[jd.jm-1]+'، '+esc(x.bank)+'</div></div>'
+        + '<span class="amount '+(x.type==='income'?'pos':'')+'">'+(x.type==='income'?'+':'−')+fmtAmount(x.amount)+'</span></div>';
+    }).join('')+'</div>') : '<p class="muted">تراکنشی نیست.</p>';
+
+  return '<div class="screen">'
+    + '<div class="section-row" style="margin-bottom:16px;"><h1 style="font-size:19px;font-weight:700;">مدیریت مالی</h1>'
+    + '<button class="link-btn" data-action="add-expense" data-id="'+t+'">'+icon('plus',14)+' تراکنش</button></div>'
+    + '<div style="display:flex;gap:8px;margin-bottom:16px;">'+periodBtns+'</div>'
+    + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">'
+      + '<div class="card"><p class="muted">مجموع خرج</p><p class="row-title" style="font-size:17px;">'+fmtAmount(totalSpent)+'</p></div>'
+      + '<div class="card"><p class="muted">مجموع کارمزد</p><p class="row-title" style="font-size:17px;color:var(--amber);">'+fmtAmount(feeTotal)+'</p></div>'
+    + '</div>'
+    + '<div class="card" style="margin-bottom:14px;"><h3 class="section-title">هزینه به تفکیک دسته‌بندی</h3>'+catSection+'</div>'
+    + bankSection
+    + '<div class="section" style="margin-top:16px;"><h3 class="section-title">تراکنش‌های اخیر</h3>'+recentSection+'</div>'
+    + '</div>';
+}
+function donutSectionHTML(catArr,total){
+  var circumference=2*Math.PI*40;
+  var offset=0;
+  var arcs='';
+  catArr.forEach(function(c,i){
+    var frac=total? c.value/total : 0;
+    var len=frac*circumference;
+    arcs+='<circle cx="60" cy="60" r="40" fill="none" stroke="'+CHART_COLORS[i%CHART_COLORS.length]+'" stroke-width="16" stroke-dasharray="'+len+' '+(circumference-len)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 60 60)"/>';
+    offset+=len;
+  });
+  var svg='<svg width="120" height="120" viewBox="0 0 120 120">'+arcs+'</svg>';
+  var legend=catArr.map(function(c,i){
+    var pct=total? Math.round(c.value/total*100):0;
+    return '<div class="section-row" style="margin-top:6px;"><span style="display:flex;align-items:center;gap:8px;"><span class="dot" style="width:10px;height:10px;background:'+CHART_COLORS[i%CHART_COLORS.length]+';"></span>'+esc(c.name)+'</span><span class="row-title">'+fmtAmount(c.value)+' ('+toFa(pct)+'٪)</span></div>';
+  }).join('');
+  return '<div style="display:flex;justify-content:center;">'+svg+'</div>'+legend;
+}
+
+/* ---------- calendar ---------- */
+function calendarScreen(){
+  var q=S.ui.calQuery.trim().toLowerCase();
+  var body;
+  if(q){
+    var results=[];
+    S.journal.forEach(function(j){ if(j.text.toLowerCase().indexOf(q)>-1 || j.tags.some(function(t){return t.toLowerCase().indexOf(q)>-1;})) results.push({date:j.date,label:'یادداشت خصوصی',kind:'journal'}); });
+    S.events.forEach(function(e){ var hay=(e.title+' '+e.location+' '+e.people.join(' ')).toLowerCase(); if(hay.indexOf(q)>-1) results.push({date:e.date,label:e.title,kind:'event'}); });
+    S.expenses.forEach(function(x){ var hay=(x.category+' '+x.bank+' '+x.place+' '+x.note).toLowerCase(); if(hay.indexOf(q)>-1) results.push({date:x.date,label:x.category+'، '+fmtAmount(x.amount)+' تومان',kind:'expense'}); });
+    results.sort(function(a,b){return a.date<b.date?1:-1;});
+    var personCount=S.events.filter(function(e){return e.people.some(function(p){return p.toLowerCase().indexOf(q)>-1;});}).length;
+    body = (personCount>0? '<p class="muted" style="margin-bottom:10px;">در '+toFa(personCount)+' رویداد حضور داشته</p>':'')
+      + (results.length===0? '<p class="muted" style="text-align:center;padding:30px 0;">نتیجه‌ای پیدا نشد.</p>' : '<div class="list">'+results.map(function(r){
+          var jd=isoToJalali(r.date);
+          return '<div class="list-row" data-action="open-day" data-id="'+r.date+'"><div><div class="row-title">'+esc(r.label)+'</div><div class="row-sub">'+toFa(jd.jd)+' '+JALALI_MONTHS[jd.jm-1]+' '+toFa(jd.jy)+'</div></div></div>';
+        }).join('')+'</div>');
+  } else {
+    var seg='<div class="seg-toggle">'
+      + '<button class="'+(S.ui.calView!=='timeline'?'active':'')+'" data-action="set-cal-view" data-id="grid">تقویم</button>'
+      + '<button class="'+(S.ui.calView==='timeline'?'active':'')+'" data-action="set-cal-view" data-id="timeline">تایم‌لاین</button>'
+      + '</div>';
+    var content = S.ui.calView==='timeline'
+      ? timelineHTML()
+      : '<div class="card">'+monthGridHTML(S.ui.calJy,S.ui.calJm,null,'open-day',activeDaysSet())+'</div>';
+    body = seg + content;
+  }
+  return '<div class="screen">'
+    + '<h1 style="font-size:19px;font-weight:700;margin-bottom:14px;">تقویم و جستجو</h1>'
+    + '<div class="field" style="margin-bottom:16px;"><div style="display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px 13px;">'
+      + icon('search',17,'') + '<input type="text" id="cal-search-input" placeholder="جستجو در یادداشت‌ها، افراد، هزینه‌ها..." value="'+esc(S.ui.calQuery)+'" style="border:none;flex:1;background:transparent;" data-action-input="cal-query">'
+      + '</div></div>'
+    + body
+    + '</div>';
+}
+function timelineHTML(){
+  var sorted=S.events.slice().sort(function(a,b){ return a.date<b.date?1:(a.date>b.date?-1:0); });
+  if(sorted.length===0) return '<p class="muted" style="text-align:center;padding:30px 0;">هنوز رویدادی ثبت نشده. از دکمه + یکی اضافه کن.</p>';
+  var html='<div class="timeline">';
+  var lastDate=null;
+  sorted.forEach(function(ev){
+    if(ev.date!==lastDate){
+      var jd=isoToJalali(ev.date);
+      html+='<div class="tl-date">'+weekdayOfIso(ev.date)+'، '+toFa(jd.jd)+' '+JALALI_MONTHS[jd.jm-1]+' '+toFa(jd.jy)+'</div>';
+      lastDate=ev.date;
+    }
+    var sub=[];
+    if(ev.people && ev.people.length) sub.push(esc(ev.people.join('، ')));
+    if(ev.location) sub.push(esc(ev.location));
+    html+='<div class="tl-row" data-action="edit-event" data-id="'+ev.id+'">'
+      + '<div class="tl-rail"><span class="dot"></span><span class="line"></span></div>'
+      + '<div style="flex:1;"><div class="row-title">'+(ev.important?'★ ':'')+esc(ev.title)+'<span class="muted" style="font-weight:400;margin-inline-start:8px;">'+esc(ev.type)+'</span></div>'
+      + (sub.length?'<div class="row-sub">'+sub.join('، ')+'</div>':'')
+      + '</div></div>';
+  });
+  return html+'</div>';
+}
+function monthGridHTML(jy,jm,selectedIso,dayAction,markers){
+  var weeks=getMonthGrid(jy,jm);
+  var t=todayIso();
+  var head='<div class="cal-head"><button data-action="cal-prev">'+icon('chevronRight',18)+'</button><span>'+JALALI_MONTHS[jm-1]+' '+toFa(jy)+'</span><button data-action="cal-next">'+icon('chevronLeft',18)+'</button></div>';
+  var hd='<div class="cal-grid">'+WEEK_HEADER.map(function(w){return '<div class="cal-hd">'+w+'</div>';}).join('')+'</div>';
+  var grid='<div class="cal-grid">';
+  weeks.forEach(function(week){
+    week.forEach(function(day){
+      if(day===null){ grid+='<div class="cal-day"></div>'; return; }
+      var iso=jalaliToIso(jy,jm,day);
+      var cls=(iso===t?'today ':'')+(iso===selectedIso?'selected ':'');
+      var hasData=markers && markers.has(iso);
+      grid+='<div class="cal-day"><button class="'+cls+'" data-action="'+dayAction+'" data-id="'+iso+'">'+toFa(day)+'</button><span class="cal-mark '+(hasData?'on':'')+'"></span></div>';
+    });
+  });
+  grid+='</div>';
+  return head+hd+grid;
+}
+
+/* ---------- journal ---------- */
+function journalScreen(asSheet){
+  var inner;
+  if(!S.ui.journalRevealed){
+    inner = '<div class="card" style="text-align:center;padding:40px 20px;">'
+      + icon('lock',26) + '<p style="margin-top:10px;">این بخش خصوصیه</p>'
+      + '<p class="muted" style="margin:4px 0 16px;">برای دیدن یادداشت‌ها لمس کن</p>'
+      + '<button class="btn-primary" style="width:auto;padding:11px 22px;" data-action="reveal-journal">نمایش یادداشت‌ها</button>'
+      + '</div>';
+  } else {
+    var q=S.ui.journalQuery.trim().toLowerCase();
+    var list=S.journal.slice().sort(function(a,b){return a.date<b.date?1:-1;});
+    if(q) list=list.filter(function(j){return j.text.toLowerCase().indexOf(q)>-1 || j.tags.some(function(t){return t.toLowerCase().indexOf(q)>-1;});});
+    var body = list.length===0
+      ? '<p class="muted" style="text-align:center;padding:30px 0;">یادداشتی پیدا نشد. اولین فکر امروزت رو بنویس.</p>'
+      : list.map(function(j){
+          var jd=isoToJalali(j.date);
+          var tags=j.tags.length? ('<div style="margin-top:8px;">'+j.tags.map(function(t){return '<span class="chip" style="padding:3px 9px;font-size:11px;margin-inline-end:5px;">#'+esc(t)+'</span>';}).join('')+'</div>') : '';
+          return '<div class="card" style="margin-bottom:10px;" data-action="edit-journal" data-id="'+j.id+'">'
+            + '<p class="muted" style="margin-bottom:6px;">'+toFa(jd.jd)+' '+JALALI_MONTHS[jd.jm-1]+' '+toFa(jd.jy)+'</p>'
+            + '<p style="white-space:pre-wrap;">'+esc(j.text)+'</p>'+tags+'</div>';
+        }).join('');
+    inner = '<div class="section-row" style="margin-bottom:14px;"><h3 class="section-title">همه یادداشت‌ها</h3>'
+      + '<button class="link-btn" data-action="add-journal" data-id="'+todayIso()+'">'+icon('plus',14)+' یادداشت</button></div>'
+      + '<div class="field" style="margin-bottom:14px;"><div style="display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px 13px;">'
+      + icon('search',17) + '<input type="text" id="journal-search-input" placeholder="جستجو..." value="'+esc(S.ui.journalQuery)+'" style="border:none;flex:1;background:transparent;" data-action-input="journal-query">'
+      + '</div></div>'
+      + body;
+  }
+  if(asSheet) return inner;
+  return '<div class="screen"><h1 style="font-size:19px;font-weight:700;margin-bottom:16px;">افکار و خاطرات</h1>'+inner+'</div>';
+}
+
+/* ---------- bottom nav ---------- */
+function bottomNavHTML(){
+  var tabs=[['today','امروز','today'],['habits','عادت‌ها','habits']];
+  var tabs2=[['finance','مالی','finance'],['calendar','تقویم','calendar']];
+  function navBtn(t){
+    var active=S.tab===t[0];
+    return '<button class="nav-btn '+(active?'active':'')+'" data-action="set-tab" data-id="'+t[0]+'">'+icon(t[2],21)+'<span>'+t[1]+'</span></button>';
+  }
+  return '<div class="bottom-nav"><div class="nav-grid">'
+    + tabs.map(navBtn).join('')
+    + '<div class="fab-wrap"><button class="fab" data-action="open-quickadd">'+icon('plus',24)+'</button></div>'
+    + tabs2.map(navBtn).join('')
+    + '</div></div>';
+}
+
+/* ---------- sheets ---------- */
+function sheetWrap(title,bodyHtml,closeAction){
+  return '<div class="overlay" data-action="'+(closeAction||'close-sheet')+'"></div>'
+    + '<div class="sheet"><div class="sheet-head"><button class="icon-btn" data-action="'+(closeAction||'close-sheet')+'">'+icon('x',20)+'</button><h2>'+esc(title)+'</h2><span style="width:20px;"></span></div>'
+    + '<div class="sheet-body">'+bodyHtml+'</div></div>';
+}
+function sheetHTML(){
+  var html='';
+  if(S.ui.dayDetailIso){
+    var jd=isoToJalali(S.ui.dayDetailIso);
+    html += sheetWrap(weekdayOfIso(S.ui.dayDetailIso)+'، '+toFa(jd.jd)+' '+JALALI_MONTHS[jd.jm-1]+' '+toFa(jd.jy), daySummaryHTML(S.ui.dayDetailIso), 'close-daydetail');
+  }
+  if(S.ui.journalBrowseOpen){
+    html += sheetWrap('افکار و خاطرات', journalScreen(true), 'close-journal-browse');
+  }
+  if(S.ui.sheet){
+    html += sheetForType();
+  }
+  return html;
+}
+function sheetForType(){
+  switch(S.ui.sheet){
+    case 'quickadd': return sheetWrap('چی می‌خوای ثبت کنی؟', quickAddBody());
+    case 'habit': return sheetWrap(S.ui.sheetData?'ویرایش عادت':'عادت جدید', habitFormBody());
+    case 'event': return sheetWrap(S.ui.sheetData?'ویرایش رویداد':'رویداد جدید', eventFormBody());
+    case 'journal': return sheetWrap(S.ui.sheetData?'ویرایش یادداشت':'یادداشت جدید', journalFormBody());
+    case 'expense': return sheetWrap(S.ui.sheetData?'ویرایش تراکنش':'تراکنش جدید', expenseFormBody());
+    case 'dashboard': return sheetWrap('داشبورد تحلیلی', dashboardBody());
+    case 'settings': return sheetWrap('تنظیمات', settingsBody());
+    default: return '';
+  }
+}
+function quickAddBody(){
+  var items=[['event','رویداد یا ملاقات','یک قرار، مهمانی یا دیدار ثبت کن'],['journal','فکر یا خاطره','هرچی به ذهنت می‌رسه بنویس'],['expense','تراکنش مالی','یک خرید، کارمزد یا درآمد ثبت کن']];
+  return items.map(function(it){
+    return '<button class="card" style="width:100%;display:flex;align-items:center;gap:12px;margin-bottom:10px;text-align:right;" data-action="pick-quickadd" data-id="'+it[0]+'">'
+      + '<span style="width:42px;height:42px;border-radius:50%;background:var(--teal-bg);color:var(--teal);display:flex;align-items:center;justify-content:center;">'+icon(it[0]==='event'?'today':(it[0]==='journal'?'journal':'finance'),18)+'</span>'
+      + '<span><span class="row-title" style="display:block;">'+it[1]+'</span><span class="muted">'+it[2]+'</span></span></button>';
+  }).join('');
+}
+
+/* ---- habit form ---- */
+function habitFormBody(){
+  var h=S.ui.sheetData;
+  var color=(h&&h.color)||'teal';
+  var colorPills=HABIT_COLOR_KEYS.map(function(c){
+    return '<button data-action="pick-habit-color" data-id="'+c+'" style="width:30px;height:30px;border-radius:50%;background:'+HABIT_COLORS[c]+';'+(c===color?'box-shadow:0 0 0 3px var(--border);':'')+'"></button>';
+  }).join('');
+  return '<div class="field"><label>نام عادت</label><input type="text" id="habit-name" value="'+esc(h?h.name:'')+'" placeholder="مثلاً: مطالعه، ورزش، نماز"></div>'
+    + '<div class="field"><label>رنگ</label><div style="display:flex;gap:10px;" id="habit-color-pills" data-selected="'+color+'">'+colorPills+'</div></div>'
+    + '<div class="btn-row"><button class="btn-primary" data-action="save-habit" data-id="'+(h?h.id:'')+'">'+(h?'ذخیره تغییرات':'افزودن عادت')+'</button>'
+    + (h? '<button class="btn-danger" data-action="delete-habit" data-id="'+h.id+'">'+icon('trash',17)+'</button>':'') + '</div>';
+}
+
+/* ---- date picker (shared) ---- */
+function datePickerFieldHTML(fieldId,label,iso){
+  var jd=isoToJalali(iso);
+  return '<div class="field">'
+    + '<label>'+label+'</label>'
+    + '<button type="button" class="date-btn" data-action="toggle-picker" data-id="'+fieldId+'"><span>'+weekdayOfIso(iso)+'، '+toFa(jd.jd)+' '+JALALI_MONTHS[jd.jm-1]+' '+toFa(jd.jy)+'</span>'+icon('calendar',17)+'</button>'
+    + '<input type="hidden" id="'+fieldId+'" value="'+iso+'">'
+    + '<div class="cal-box hidden" id="'+fieldId+'-box" data-field="'+fieldId+'"></div>'
+    + '</div>';
+}
+function renderPickerBox(fieldId){
+  var box=document.getElementById(fieldId+'-box');
+  if(!box) return;
+  var current=document.getElementById(fieldId).value;
+  box.innerHTML=monthGridHTML(S.ui.pickerJy,S.ui.pickerJm,current,'pick-date-'+fieldId,null);
+}
+
+/* ---- event form ---- */
+function eventFormBody(){
+  var e=S.ui.sheetData;
+  var date=e?e.date:S.ui.sheetDefaultDate;
+  var typePills=EVENT_TYPES.map(function(ty){
+    return '<button class="pill '+((e?e.type:EVENT_TYPES[0])===ty?'active':'')+'" data-action="select-pill" data-group="event-type" data-id="'+esc(ty)+'">'+esc(ty)+'</button>';
+  }).join('');
+  return '<div class="field"><label>عنوان رویداد</label><input type="text" id="ev-title" value="'+esc(e?e.title:'')+'" placeholder="مثلاً: ناهار با آرش"></div>'
+    + datePickerFieldHTML('ev-date','تاریخ',date)
+    + '<div class="field"><label>افراد حاضر (با ویرگول جدا کنید)</label><input type="text" id="ev-people" value="'+esc(e?e.people.join('، '):'')+'" placeholder="آرش، مریم"></div>'
+    + '<div class="field"><label>مکان</label><input type="text" id="ev-location" value="'+esc(e?e.location:'')+'" placeholder="اختیاری"></div>'
+    + '<div class="field"><label>نوع</label><div class="chip-wrap" id="event-type-pills" data-selected="'+esc(e?e.type:EVENT_TYPES[0])+'">'+typePills+'</div></div>'
+    + '<div class="field"><label>یادداشت</label><textarea id="ev-note" rows="3" placeholder="اختیاری">'+esc(e?e.note:'')+'</textarea></div>'
+    + '<button type="button" data-action="toggle-important" style="display:flex;align-items:center;gap:6px;margin-bottom:18px;" data-selected="'+(e&&e.important?'1':'0')+'" id="ev-important-btn"><span id="ev-important-star">'+(e&&e.important?'★':'☆')+'</span> علامت‌گذاری به‌عنوان مهم</button>'
+    + '<div class="btn-row"><button class="btn-primary" data-action="save-event" data-id="'+(e?e.id:'')+'">'+(e?'ذخیره تغییرات':'ثبت رویداد')+'</button>'
+    + (e? '<button class="btn-danger" data-action="delete-event" data-id="'+e.id+'">'+icon('trash',17)+'</button>':'') + '</div>';
+}
+
+/* ---- journal form ---- */
+function journalFormBody(){
+  var j=S.ui.sheetData;
+  var date=j?j.date:S.ui.sheetDefaultDate;
+  return datePickerFieldHTML('jr-date','تاریخ',date)
+    + '<div class="field"><label>متن</label><textarea id="jr-text" rows="7" placeholder="هرچی به ذهنت می‌رسه بنویس...">'+esc(j?j.text:'')+'</textarea></div>'
+    + '<div class="field"><label>تگ (اختیاری، با ویرگول جدا کنید)</label><input type="text" id="jr-tags" value="'+esc(j?j.tags.join('، '):'')+'" placeholder="ایده، خاطره"></div>'
+    + '<div class="btn-row"><button class="btn-primary" data-action="save-journal" data-id="'+(j?j.id:'')+'">'+(j?'ذخیره تغییرات':'ثبت یادداشت')+'</button>'
+    + (j? '<button class="btn-danger" data-action="delete-journal" data-id="'+j.id+'">'+icon('trash',17)+'</button>':'') + '</div>';
+}
+
+/* ---- expense form ---- */
+function expenseFormBody(){
+  var x=S.ui.sheetData;
+  var date=x?x.date:S.ui.sheetDefaultDate;
+  var type=x?x.type:'purchase';
+  var typePills=TX_TYPES.map(function(t){
+    return '<button class="pill '+(type===t.id?'active':'')+'" data-action="select-pill" data-group="tx-type" data-id="'+t.id+'">'+t.label+'</button>';
+  }).join('');
+  var catPills=S.categories.map(function(c){
+    return '<button class="pill '+((x?x.category:S.categories[0])===c?'active':'')+'" data-action="select-pill" data-group="category" data-id="'+esc(c)+'">'+esc(c)+'</button>';
+  }).join('') + '<button class="pill dashed" data-action="show-custom" data-id="category">+ جدید</button>';
+  var bankPills=S.banks.map(function(b){
+    return '<button class="pill '+((x?x.bank:S.banks[0])===b?'active':'')+'" data-action="select-pill" data-group="bank" data-id="'+esc(b)+'">'+esc(b)+'</button>';
+  }).join('') + '<button class="pill dashed" data-action="show-custom" data-id="bank">+ جدید</button>';
+
+  return '<div class="field"><label>مبلغ (تومان)</label><input type="number" inputmode="decimal" id="ex-amount" class="amount-input" value="'+(x?x.amount:'')+'" placeholder="۰"></div>'
+    + datePickerFieldHTML('ex-date','تاریخ',date)
+    + '<div class="field"><label>نوع تراکنش</label><div class="chip-wrap" id="tx-type-pills" data-selected="'+type+'">'+typePills+'</div></div>'
+    + '<div class="field"><label>دسته‌بندی</label><div class="chip-wrap" id="category-pills" data-selected="'+esc(x?x.category:S.categories[0])+'">'+catPills+'</div>'
+      + '<div class="custom-add-row hidden" id="category-custom-row"><input type="text" id="category-custom-input" placeholder="نام جدید"><button data-action="add-custom" data-id="category">افزودن</button></div></div>'
+    + '<div class="field"><label>بانک / کارت</label><div class="chip-wrap" id="bank-pills" data-selected="'+esc(x?x.bank:(S.banks[0]||''))+'">'+bankPills+'</div>'
+      + '<div class="custom-add-row hidden" id="bank-custom-row"><input type="text" id="bank-custom-input" placeholder="نام جدید"><button data-action="add-custom" data-id="bank">افزودن</button></div></div>'
+    + (!x? '<div class="field" id="fee-field"><label>کارمزد این تراکنش (اختیاری)</label><input type="number" inputmode="decimal" id="ex-fee" placeholder="۰"></div>':'')
+    + '<div class="field"><label>محل (اختیاری)</label><input type="text" id="ex-place" value="'+esc(x?x.place:'')+'" placeholder="مثلاً: نانوایی سر کوچه"></div>'
+    + '<div class="field"><label>یادداشت (اختیاری)</label><textarea id="ex-note" rows="2">'+esc(x?x.note:'')+'</textarea></div>'
+    + '<div class="btn-row"><button class="btn-primary" data-action="save-expense" data-id="'+(x?x.id:'')+'">'+(x?'ذخیره تغییرات':'ثبت تراکنش')+'</button>'
+    + (x? '<button class="btn-danger" data-action="delete-expense" data-id="'+x.id+'">'+icon('trash',17)+'</button>':'') + '</div>';
+}
+
+/* ---- dashboard ---- */
+function dashboardBody(){
+  var t=todayIso();
+  var range=getPeriodRange('month',t);
+  var inRange=S.expenses.filter(function(x){return x.date>=range.from && x.date<=range.to;});
+  var spending=inRange.filter(function(x){return x.type!=='income';});
+  var totalSpent=spending.reduce(function(s,x){return s+x.amount;},0);
+  var activeDays=activeDaysSet();
+  var jt=isoToJalali(t);
+  var monthLen=jalaliMonthLength(jt.jy,jt.jm);
+  var activeThisMonth=0;
+  for(var d=1;d<=jt.jd;d++){ if(activeDays.has(jalaliToIso(jt.jy,jt.jm,d))) activeThisMonth+=1; }
+
+  var habitPctAvg = S.habits.length? Math.round(S.habits.reduce(function(s,h){return s+monthPct(h.id,t);},0)/S.habits.length) : 0;
+
+  var byCat={}; spending.forEach(function(x){byCat[x.category]=(byCat[x.category]||0)+x.amount;});
+  var catArr=Object.keys(byCat).map(function(k){return {name:k,value:byCat[k]};}).sort(function(a,b){return b.value-a.value;});
+  var topCat=catArr.length? catArr[0].name : '—';
+
+  // heatmap: last 70 days
+  var cells='';
+  for(var i=69;i>=0;i--){
+    var iso=shiftIsoDays(t,-i);
+    var on=activeDays.has(iso);
+    cells+='<div class="cell" style="'+(on?'background:'+CHART_COLORS[0]+';':'')+'" title="'+iso+'"></div>';
+  }
+
+  // this month vs last month bar
+  var prevRange=(function(){ var pm=jt.jm-1,py=jt.jy; if(pm<1){pm=12;py-=1;} var len=jalaliMonthLength(py,pm); return {from:jalaliToIso(py,pm,1),to:jalaliToIso(py,pm,len)};})();
+  var prevSpent=S.expenses.filter(function(x){return x.type!=='income' && x.date>=prevRange.from && x.date<=prevRange.to;}).reduce(function(s,x){return s+x.amount;},0);
+  var maxBar=Math.max(totalSpent,prevSpent,1);
+  var barsHtml='<div style="display:flex;align-items:flex-end;gap:18px;height:90px;">'
+    + '<div style="flex:1;text-align:center;"><div style="height:'+Math.round(prevSpent/maxBar*80)+'px;background:var(--chip);border-radius:6px 6px 0 0;"></div><p class="muted" style="margin-top:4px;">ماه قبل</p></div>'
+    + '<div style="flex:1;text-align:center;"><div style="height:'+Math.round(totalSpent/maxBar*80)+'px;background:var(--teal);border-radius:6px 6px 0 0;"></div><p class="muted" style="margin-top:4px;">این ماه</p></div>'
+    + '</div>';
+
+  var recap='در '+JALALI_MONTHS[jt.jm-1]+': '+toFa(activeThisMonth)+' روز فعال'
+    + (S.habits.length? '، میانگین موفقیت عادت‌ها '+toFa(habitPctAvg)+'٪' : '')
+    + (catArr.length? '، بیشترین خرج در دسته «'+esc(topCat)+'»' : '') + '.';
+
+  return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">'
+    + '<div class="card"><p class="muted">روزهای فعال این ماه</p><p class="row-title" style="font-size:17px;">'+toFa(activeThisMonth)+' از '+toFa(jt.jd)+'</p></div>'
+    + '<div class="card"><p class="muted">میانگین موفقیت عادت‌ها</p><p class="row-title" style="font-size:17px;">'+toFa(habitPctAvg)+'٪</p></div>'
+    + '<div class="card"><p class="muted">مجموع خرج این ماه</p><p class="row-title" style="font-size:17px;">'+fmtAmount(totalSpent)+'</p></div>'
+    + '<div class="card"><p class="muted">پرتکرارترین دسته</p><p class="row-title" style="font-size:17px;">'+esc(topCat)+'</p></div>'
+    + '</div>'
+    + '<div class="card" style="margin-bottom:14px;"><h3 class="section-title">نقشه فعالیت (۷۰ روز اخیر)</h3><div class="heatmap">'+cells+'</div></div>'
+    + '<div class="card" style="margin-bottom:14px;"><h3 class="section-title">این ماه در برابر ماه قبل</h3>'+barsHtml+'</div>'
+    + (catArr.length? '<div class="card" style="margin-bottom:14px;"><h3 class="section-title">دسته‌بندی هزینه</h3>'+donutSectionHTML(catArr,totalSpent)+'</div>' : '')
+    + '<div class="card" style="background:var(--teal-bg);border-color:var(--teal-bg);"><p style="line-height:1.8;">'+recap+'</p></div>';
+}
+
+/* ---- settings ---- */
+function settingsBody(){
+  var hasPin=!!(S.settings && S.settings.pin);
+  return '<div class="section"><h3 class="section-title">قفل امنیتی</h3>'
+    + '<div class="card">'
+      + '<div class="section-row"><span>'+(hasPin?'رمز فعال است':'بدون رمز')+'</span>'
+      + (hasPin? '<button class="link-btn" data-action="pin-remove">حذف رمز</button>' : '<button class="link-btn" data-action="pin-setup">تنظیم رمز</button>')
+      + '</div>'
+    + '</div></div>'
+    + '<div class="section"><h3 class="section-title">همگام‌سازی با گوگل‌درایو</h3>'
+      + '<div class="card">'
+      + (drive.signedIn
+          ? ('<div class="section-row"><span>'+ (drive.status==='syncing' ? 'در حال همگام‌سازی...' : drive.status==='error' ? 'خطا در همگام‌سازی' : 'متصل ✓') +'</span>'
+             + '<button class="link-btn" data-action="disconnect-drive">قطع اتصال</button></div>'
+             + (drive.lastSyncAt? '<p class="muted" style="margin-top:6px;font-size:12.5px;">آخرین همگام‌سازی: '+esc(new Date(drive.lastSyncAt).toLocaleString('fa-IR'))+'</p>' : '')
+             + (drive.status==='error'? '<p style="color:var(--rose);font-size:12.5px;margin-top:6px;">'+esc(drive.lastError||'')+' — دوباره امتحان می‌کنم یا دکمه زیر رو بزن.</p><div class="btn-row" style="margin-top:8px;"><button class="btn-primary" style="background:#fff;color:var(--teal);border:1px solid var(--border);" data-action="retry-drive">تلاش دوباره</button></div>' : ''))
+          : ('<p class="muted" style="margin-bottom:12px;">با ورود به گوگل، اطلاعاتت مستقیماً تو درایو خودت ذخیره و از هر دستگاهی با همون حساب در دسترس می‌مونه.</p>'
+             + '<div class="btn-row"><button class="btn-primary" data-action="connect-drive">ورود با گوگل</button></div>'))
+      + '</div></div>'
+    + '<div class="section"><h3 class="section-title">بک‌آپ</h3>'
+      + '<div class="card"><p class="muted" style="margin-bottom:12px;">یک فایل کامل از همه اطلاعات (عادت‌ها، رویدادها، یادداشت‌ها، تراکنش‌ها) بگیر تا هر وقت خواستی، حتی روی گوشی دیگه، بازیابی‌اش کنی.</p>'
+      + (CRYPTO_OK
+          ? '<div class="field" style="margin-bottom:10px;"><label style="font-size:12.5px;">رمز عبور بک‌آپ (اختیاری — برای رمزنگاری فایل)</label><input type="password" id="backup-password" placeholder="خالی بگذار = بدون رمزنگاری" autocomplete="off"></div>'
+          : '<p class="muted" style="margin-bottom:10px;">رمزنگاری در این مرورگر پشتیبانی نمی‌شود؛ فایل بدون رمز ساخته می‌شود.</p>')
+      + '<div class="btn-row"><button class="btn-primary" data-action="export-backup">دریافت فایل بک‌آپ</button></div>'
+      + '<div class="btn-row" style="margin-top:8px;"><button class="btn-primary" style="background:#fff;color:var(--teal);border:1px solid var(--border);" data-action="import-backup-trigger">بازیابی از فایل بک‌آپ</button></div>'
+      + '</div></div>'
+    + (S.ui.pinFlowStep? pinSetupBody() : '');
+}
+function pinSetupBody(){
+  var step=S.ui.pinFlowStep;
+  var label = step==='first' ? 'یک رمز ۴ رقمی وارد کن' : 'رمز را دوباره وارد کن';
+  var n = step==='first' ? S.ui.unlockDigits.length : S.ui.unlockDigits.length;
+  var dots=''; for(var i=0;i<4;i++) dots+='<span class="'+(i<n?'filled':'')+'"></span>';
+  var keypad='';
+  ['1','2','3','4','5','6','7','8','9','','0','del'].forEach(function(k){
+    if(k===''){keypad+='<button></button>';return;}
+    if(k==='del'){keypad+='<button data-action="pinset-del">⌫</button>';return;}
+    keypad+='<button data-action="pinset-key" data-id="'+k+'">'+toFa(k)+'</button>';
+  });
+  return '<div class="card" style="text-align:center;margin-top:6px;">'
+    + '<p>'+label+'</p>'
+    + (S.ui.err? '<p style="color:var(--rose);font-size:13px;margin-top:6px;">'+esc(S.ui.err)+'</p>':'')
+    + '<div class="pin-dots" style="justify-content:center;">'+dots+'</div>'
+    + '<div class="keypad" style="margin:14px auto 0;">'+keypad+'</div>'
+    + '</div>';
+}
+
+/* ============================== Event delegation ============================== */
+function attachAfterRender(){
+  var root=document.getElementById('app');
+  if(!root) return;
+  root.onclick=function(e){
+    var el=e.target.closest('[data-action]');
+    if(!el) return;
+    handleAction(el.dataset.action, el.dataset.id, el);
+  };
+  // live re-render of open date-picker boxes & search inputs handled via 'input' listeners
+  root.oninput=function(e){
+    var t=e.target;
+    if(t.dataset && t.dataset.actionInput==='cal-query'){ S.ui.calQuery=t.value; var savedPos=t.selectionStart; renderCalendarBody(); var ni=document.getElementById('cal-search-input'); if(ni){ni.focus(); ni.setSelectionRange(savedPos,savedPos);} }
+    if(t.dataset && t.dataset.actionInput==='journal-query'){ S.ui.journalQuery=t.value; var pos=t.selectionStart; renderJournalList(); var nj=document.getElementById('journal-search-input'); if(nj){nj.focus(); nj.setSelectionRange(pos,pos);} }
+  };
+  var pinBox=document.getElementById('import-file-input');
+  if(pinBox && !pinBox._bound){
+    pinBox._bound=true;
+    pinBox.addEventListener('change', handleImportFile);
+  }
+}
+function renderCalendarBody(){
+  // simplest reliable approach: full screen re-render, focus already restored by caller
+  var root=document.getElementById('app');
+  root.innerHTML='<div class="app-shell">'+screenHTML()+bottomNavHTML()+sheetHTML()+'</div>';
+  attachAfterRender();
+}
+function renderJournalList(){ renderCalendarBody(); }
+
+function handleAction(action,id,el){
+  switch(action){
+    case 'noop': return;
+    case 'set-tab': S.tab=id; S.ui.sheet=null; render(); return;
+    case 'open-settings': S.ui.sheet='settings'; S.ui.pinFlowStep=null; S.ui.err=''; render(); return;
+    case 'open-dashboard': S.ui.sheet='dashboard'; render(); return;
+    case 'connect-drive': connectDrive(); return;
+    case 'disconnect-drive': disconnectDrive(); return;
+    case 'retry-drive': onDriveConnected(); return;
+    case 'open-journal-browse': S.ui.journalBrowseOpen=true; render(); return;
+    case 'close-journal-browse': S.ui.journalBrowseOpen=false; render(); return;
+    case 'open-quickadd': S.ui.sheet='quickadd'; render(); return;
+    case 'pick-quickadd': openForm(id,null,todayIso()); return;
+    case 'close-sheet': S.ui.sheet=null; S.ui.sheetData=null; if(S.ui.returnDayDetail){S.ui.dayDetailIso=S.ui.returnDayDetail; S.ui.returnDayDetail=null;} render(); return;
+    case 'close-daydetail': S.ui.dayDetailIso=null; render(); return;
+
+    case 'toggle-habit': toggleHabit(id, el.dataset.date||todayIso()); return;
+    case 'add-habit': openForm('habit',null,null); return;
+    case 'edit-habit': openForm('habit',findHabit(id),null); return;
+    case 'pick-habit-color': var wrap=document.getElementById('habit-color-pills'); wrap.dataset.selected=id; Array.from(wrap.children).forEach(function(b){b.style.boxShadow = b.dataset.id===id? '0 0 0 3px var(--border)':'none';}); return;
+    case 'save-habit': saveHabitFromForm(id); return;
+    case 'delete-habit': if(confirm('این عادت حذف بشه؟')){ S.habits=S.habits.filter(function(h){return h.id!==id;}); persist(); closeCurrentSheet(); } return;
+
+    case 'add-event': openForm('event',null,id); return;
+    case 'edit-event': openFormFromList('event',findEvent(id)); return;
+    case 'save-event': saveEventFromForm(id); return;
+    case 'delete-event': if(confirm('این رویداد حذف بشه؟')){ S.events=S.events.filter(function(x){return x.id!==id;}); persist(); closeCurrentSheet(); } return;
+    case 'toggle-important': var cur=el.dataset.selected==='1'; el.dataset.selected=cur?'0':'1'; document.getElementById('ev-important-star').textContent=cur?'☆':'★'; return;
+
+    case 'add-journal': openForm('journal',null,id); return;
+    case 'edit-journal': openFormFromList('journal',findJournal(id)); return;
+    case 'save-journal': saveJournalFromForm(id); return;
+    case 'delete-journal': if(confirm('این یادداشت حذف بشه؟')){ S.journal=S.journal.filter(function(x){return x.id!==id;}); persist(); closeCurrentSheet(); } return;
+    case 'reveal-journal': S.ui.journalRevealed=true; render(); return;
+
+    case 'add-expense': openForm('expense',null,id); return;
+    case 'edit-expense': openFormFromList('expense',findExpense(id)); return;
+    case 'save-expense': saveExpenseFromForm(id); return;
+    case 'delete-expense': if(confirm('این تراکنش حذف بشه؟')){ S.expenses=S.expenses.filter(function(x){return x.id!==id && x.parentId!==id;}); persist(); closeCurrentSheet(); } return;
+
+    case 'set-period': S.ui.financePeriod=id; render(); return;
+
+    case 'open-day': S.ui.dayDetailIso=id; S.ui.sheet=null; render(); return;
+    case 'cal-prev': changeMonthNav(-1); return;
+    case 'cal-next': changeMonthNav(1); return;
+    case 'set-cal-view': S.ui.calView=id; render(); return;
+
+    case 'select-pill': var wrap2=document.getElementById(el.dataset.group+'-pills'); wrap2.dataset.selected=id; Array.from(wrap2.children).forEach(function(b){ if(b.tagName==='BUTTON' && !b.classList.contains('dashed')) b.classList.toggle('active', b.textContent===id || b.dataset.id===id); }); if(el.dataset.group==='tx-type') updateFeeFieldVisibility(id); return;
+    case 'show-custom': document.getElementById(id+'-custom-row').classList.remove('hidden'); document.getElementById(id+'-custom-input').focus(); return;
+    case 'add-custom': addCustomOption(id); return;
+
+    case 'toggle-picker': togglePicker(id); return;
+    default:
+      if(action && action.indexOf('pick-date-')===0){ var fieldId=action.replace('pick-date-',''); pickDateForField(fieldId,id); return; }
+      break;
+  }
+  if(action==='pin-key'){ pinKey(id); return; }
+  if(action==='pin-del'){ S.ui.unlockDigits=S.ui.unlockDigits.slice(0,-1); render(); return; }
+  if(action==='pin-setup'){ S.ui.pinFlowStep='first'; S.ui.unlockDigits=''; S.ui.err=''; render(); return; }
+  if(action==='pin-remove'){ if(confirm('رمز حذف بشه؟')){ S.settings.pin=null; persist(); render(); } return; }
+  if(action==='pinset-key'){ pinSetKey(id); return; }
+  if(action==='pinset-del'){ S.ui.unlockDigits=S.ui.unlockDigits.slice(0,-1); render(); return; }
+  if(action==='export-backup'){ doExport(); return; }
+  if(action==='import-backup-trigger'){ document.getElementById('import-file-input').click(); return; }
+}
+
+function closeCurrentSheet(){ S.ui.sheet=null; S.ui.sheetData=null; if(S.ui.returnDayDetail){S.ui.dayDetailIso=S.ui.returnDayDetail; S.ui.returnDayDetail=null;} render(); }
+function openForm(type,data,defaultDate){ S.ui.sheet=type; S.ui.sheetData=data; S.ui.sheetDefaultDate=defaultDate||todayIso(); render(); }
+function openFormFromList(type,data){
+  if(S.ui.dayDetailIso){ S.ui.returnDayDetail=S.ui.dayDetailIso; S.ui.dayDetailIso=null; }
+  S.ui.sheet=type; S.ui.sheetData=data; S.ui.sheetDefaultDate=data?data.date:todayIso(); render();
+}
+function changeMonthNav(delta){
+  var m=S.ui.calJm+delta, y=S.ui.calJy;
+  if(m<1){m=12;y-=1;} if(m>12){m=1;y+=1;}
+  S.ui.calJm=m; S.ui.calJy=y; render();
+}
+function updateFeeFieldVisibility(typeId){
+  var f=document.getElementById('fee-field');
+  if(f) f.classList.toggle('hidden', typeId==='income');
+}
+function addCustomOption(kind){
+  var input=document.getElementById(kind+'-custom-input');
+  var v=input.value.trim();
+  if(!v) return;
+  if(kind==='category'){ S.categories.push(v); persist(); }
+  if(kind==='bank'){ S.banks.push(v); persist(); }
+  var wrap=document.getElementById(kind+'-pills');
+  var dashed=wrap.querySelector('.dashed');
+  var btn=document.createElement('button');
+  btn.className='pill active'; btn.setAttribute('data-action','select-pill'); btn.setAttribute('data-group',kind); btn.setAttribute('data-id',v); btn.textContent=v;
+  Array.from(wrap.children).forEach(function(b){ if(!b.classList.contains('dashed')) b.classList.remove('active'); });
+  wrap.insertBefore(btn,dashed);
+  wrap.dataset.selected=v;
+  document.getElementById(kind+'-custom-row').classList.add('hidden');
+  input.value='';
+}
+function togglePicker(fieldId){
+  var box=document.getElementById(fieldId+'-box');
+  var willOpen=box.classList.contains('hidden');
+  document.querySelectorAll('.cal-box').forEach(function(b){b.classList.add('hidden');});
+  if(willOpen){
+    var iso=document.getElementById(fieldId).value;
+    var jd=isoToJalali(iso);
+    S.ui.pickerJy=jd.jy; S.ui.pickerJm=jd.jm;
+    box.classList.remove('hidden');
+    renderPickerBox(fieldId);
+  }
+}
+function pickDateForField(fieldId,iso){
+  document.getElementById(fieldId).value=iso;
+  var jd=isoToJalali(iso);
+  var btn=document.getElementById(fieldId).previousElementSibling;
+  btn.querySelector('span').textContent=weekdayOfIso(iso)+'، '+toFa(jd.jd)+' '+JALALI_MONTHS[jd.jm-1]+' '+toFa(jd.jy);
+  document.getElementById(fieldId+'-box').classList.add('hidden');
+}
+// picker month nav needs to know which field is open; track via last opened box
+document.addEventListener('click', function(e){
+  var el=e.target.closest('[data-action="cal-prev"],[data-action="cal-next"]');
+  if(!el) return;
+  var box=el.closest('.cal-box');
+  if(!box) return; // handled by main calendar screen nav already
+  var delta = el.dataset.action==='cal-next'?1:-1;
+  var m=S.ui.pickerJm+delta, y=S.ui.pickerJy;
+  if(m<1){m=12;y-=1;} if(m>12){m=1;y+=1;}
+  S.ui.pickerJy=y; S.ui.pickerJm=m;
+  renderPickerBox(box.dataset.field);
+}, true);
+
+/* ---------- save handlers ---------- */
+function saveHabitFromForm(existingId){
+  var name=document.getElementById('habit-name').value.trim();
+  if(!name) return;
+  var color=document.getElementById('habit-color-pills').dataset.selected||'teal';
+  var habit={id:existingId||makeId('hb'), name:name, color:color};
+  var exists=S.habits.some(function(h){return h.id===habit.id;});
+  S.habits = exists? S.habits.map(function(h){return h.id===habit.id?habit:h;}) : S.habits.concat([habit]);
+  persist(); closeCurrentSheet();
+}
+function saveEventFromForm(existingId){
+  var title=document.getElementById('ev-title').value.trim();
+  if(!title) return;
+  var date=document.getElementById('ev-date').value;
+  var people=document.getElementById('ev-people').value.split(/[،,]/).map(function(s){return s.trim();}).filter(Boolean);
+  var location=document.getElementById('ev-location').value.trim();
+  var type=document.getElementById('event-type-pills').dataset.selected;
+  var note=document.getElementById('ev-note').value.trim();
+  var important=document.getElementById('ev-important-btn').dataset.selected==='1';
+  var ev={id:existingId||makeId('ev'), title:title, date:date, people:people, location:location, type:type, note:note, important:important};
+  var exists=S.events.some(function(x){return x.id===ev.id;});
+  S.events = exists? S.events.map(function(x){return x.id===ev.id?ev:x;}) : S.events.concat([ev]);
+  persist(); closeCurrentSheet();
+}
+function saveJournalFromForm(existingId){
+  var text=document.getElementById('jr-text').value.trim();
+  if(!text) return;
+  var date=document.getElementById('jr-date').value;
+  var tags=document.getElementById('jr-tags').value.split(/[،,]/).map(function(s){return s.trim();}).filter(Boolean);
+  var j={id:existingId||makeId('jr'), date:date, text:text, tags:tags};
+  var exists=S.journal.some(function(x){return x.id===j.id;});
+  S.journal = exists? S.journal.map(function(x){return x.id===j.id?j:x;}) : S.journal.concat([j]);
+  persist(); closeCurrentSheet();
+}
+function saveExpenseFromForm(existingId){
+  var amountRaw=document.getElementById('ex-amount').value;
+  var amount=Number(amountRaw);
+  var category=document.getElementById('category-pills').dataset.selected;
+  var bank=document.getElementById('bank-pills').dataset.selected;
+  if(!amount || amount<=0 || !category || !bank) return;
+  var date=document.getElementById('ex-date').value;
+  var type=document.getElementById('tx-type-pills').dataset.selected;
+  var place=document.getElementById('ex-place').value.trim();
+  var note=document.getElementById('ex-note').value.trim();
+  var tx={id:existingId||makeId('tx'), amount:amount, date:date, category:category, bank:bank, type:type, place:place, note:note};
+  var exists=S.expenses.some(function(x){return x.id===tx.id;});
+  var next = exists? S.expenses.map(function(x){return x.id===tx.id?tx:x;}) : S.expenses.concat([tx]);
+  if(!exists){
+    var feeEl=document.getElementById('ex-fee');
+    var fee=feeEl? Number(feeEl.value||0):0;
+    if(fee>0){
+      next=next.concat([{id:makeId('tx'),amount:fee,date:date,category:'کارمزد بانکی',bank:bank,type:'fee',place:'',note:'کارمزد «'+category+'»',parentId:tx.id}]);
+      if(S.categories.indexOf('کارمزد بانکی')===-1) S.categories.push('کارمزد بانکی');
+    }
+  }
+  S.expenses=next;
+  persist(); closeCurrentSheet();
+}
+
+/* ---------- PIN lock ---------- */
+function pinKey(d){
+  if(S.ui.unlockDigits.length>=4) return;
+  S.ui.unlockDigits+=d; S.ui.unlockError=false;
+  if(S.ui.unlockDigits.length===4){
+    if(S.ui.unlockDigits===S.settings.pin){ S.ui.locked=false; S.ui.unlockDigits=''; render(); }
+    else { S.ui.unlockError=true; setTimeout(function(){ S.ui.unlockDigits=''; render(); },500); render(); }
+  } else render();
+}
+function pinSetKey(d){
+  if(S.ui.unlockDigits.length>=4) return;
+  S.ui.unlockDigits+=d;
+  if(S.ui.unlockDigits.length===4){
+    if(S.ui.pinFlowStep==='first'){ S.ui.pinFirstEntry=S.ui.unlockDigits; S.ui.unlockDigits=''; S.ui.pinFlowStep='confirm'; S.ui.err=''; render(); }
+    else {
+      if(S.ui.unlockDigits===S.ui.pinFirstEntry){
+        S.settings.pin=S.ui.unlockDigits; persist();
+        S.ui.pinFlowStep=null; S.ui.unlockDigits=''; S.ui.pinFirstEntry=''; S.ui.err='';
+        render();
+      } else {
+        S.ui.err='رمزها یکی نبودند، از اول امتحان کن';
+        S.ui.pinFlowStep='first'; S.ui.unlockDigits=''; S.ui.pinFirstEntry='';
+        render();
+      }
+    }
+  } else render();
+}
+
+/* ---------- optional backup encryption (PBKDF2 + AES-GCM, native Web Crypto) ---------- */
+var CRYPTO_OK = !!(window.crypto && window.crypto.subtle);
+function toB64(buf){ var bytes=new Uint8Array(buf); var bin=''; for(var i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]); return btoa(bin); }
+function fromB64(b64){ var bin=atob(b64); var arr=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i); return arr; }
+function deriveKey(password, saltBytes){
+  var enc=new TextEncoder();
+  return crypto.subtle.importKey('raw', enc.encode(password), {name:'PBKDF2'}, false, ['deriveKey']).then(function(km){
+    return crypto.subtle.deriveKey({name:'PBKDF2', salt:saltBytes, iterations:150000, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+  });
+}
+function encryptPayload(payloadObj, password){
+  var salt=crypto.getRandomValues(new Uint8Array(16));
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  return deriveKey(password, salt).then(function(key){
+    var enc=new TextEncoder();
+    return crypto.subtle.encrypt({name:'AES-GCM', iv:iv}, key, enc.encode(JSON.stringify(payloadObj)));
+  }).then(function(cipherBuf){
+    return {encrypted:true, salt:toB64(salt), iv:toB64(iv), data:toB64(cipherBuf)};
+  });
+}
+function decryptPayload(envelope, password){
+  var salt=fromB64(envelope.salt);
+  var iv=fromB64(envelope.iv);
+  return deriveKey(password, salt).then(function(key){
+    return crypto.subtle.decrypt({name:'AES-GCM', iv:iv}, key, fromB64(envelope.data));
+  }).then(function(plainBuf){
+    var dec=new TextDecoder();
+    return JSON.parse(dec.decode(plainBuf));
+  });
+}
+
+/* ---------- export / import ---------- */
+function doExport(){
+  var payload={habits:S.habits,habitLogs:S.habitLogs,events:S.events,journal:S.journal,expenses:S.expenses,categories:S.categories,banks:S.banks,exportedAt:todayIso()};
+  var pwInput=document.getElementById('backup-password');
+  var password=(CRYPTO_OK && pwInput) ? pwInput.value.trim() : '';
+  function withFinalPayload(cb){
+    if(password){
+      encryptPayload(payload, password).then(function(env){ cb(env, true); })
+        .catch(function(){ alert('خطا در رمزنگاری. دوباره امتحان کن.'); });
+    } else {
+      cb(Object.assign({encrypted:false}, payload), false);
+    }
+  }
+  withFinalPayload(function(finalPayload, encrypted){
+    var filename='planner-backup-'+todayIso()+(encrypted?'-encrypted':'')+'.json';
+    var jsonStr=JSON.stringify(finalPayload,null,2);
+    if(window.claude && typeof window.claude.use==='function'){
+      window.claude.use('downloads').catch(function(){return null;}).then(function(downloads){
+        if(downloads){
+          downloads.save({filename:filename, data:jsonStr}).catch(function(err){
+            if(!err || err.code!=='declined') alert('ذخیره فایل انجام نشد. دوباره امتحان کن.');
+          });
+        } else {
+          fallbackDownload(filename, jsonStr);
+        }
+      });
+    } else {
+      fallbackDownload(filename, jsonStr);
+    }
+  });
+}
+function fallbackDownload(filename, jsonStr){
+  var blob=new Blob([jsonStr],{type:'application/json'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url; a.download=filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+}
+function handleImportFile(e){
+  var file=e.target.files && e.target.files[0];
+  if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var d;
+    try{ d=JSON.parse(reader.result); }catch(err){ alert('این فایل معتبر نیست.'); e.target.value=''; return; }
+    function applyData(data){
+      if(!confirm('اطلاعات فعلی با محتوای این فایل جایگزین می‌شود. ادامه بدم؟')) { e.target.value=''; return; }
+      S.habits=data.habits||[]; S.habitLogs=data.habitLogs||{}; S.events=data.events||[]; S.journal=data.journal||[];
+      S.expenses=data.expenses||[]; S.categories=data.categories||DEFAULT_CATEGORIES; S.banks=data.banks||DEFAULT_BANKS;
+      persist();
+      alert('بازیابی با موفقیت انجام شد.');
+      S.ui.sheet=null; render();
+    }
+    if(d && d.encrypted===true){
+      if(!CRYPTO_OK){ alert('این فایل رمزگذاری‌شده است ولی این مرورگر از رمزگشایی پشتیبانی نمی‌کند.'); e.target.value=''; return; }
+      var password=prompt('این فایل رمزگذاری شده. رمز عبورش را وارد کن:');
+      if(password==null){ e.target.value=''; return; }
+      decryptPayload(d, password).then(applyData).catch(function(){
+        alert('رمز اشتباه است یا فایل خراب است.');
+        e.target.value='';
+      });
+    } else {
+      applyData(d||{});
+    }
+  };
+  reader.readAsText(file);
+  e.target.value='';
+}
+
+/* ============================== Init ============================== */
+function init(){
+  initTelegram();
+  window.__appReady = true;
+  if(window.__gisLoaded) initDriveAuth();
+  var t=todayIso(), jt=isoToJalali(t);
+  S.ui.calJy=jt.jy; S.ui.calJm=jt.jm;
+  render();
+  loadAll().then(function(){
+    S.loaded=true;
+    render();
+  });
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
+</script>
 </body>
 </html>
